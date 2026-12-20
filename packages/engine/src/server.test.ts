@@ -10,13 +10,20 @@ const { capturedHandlers } = vi.hoisted(() => {
 });
 
 vi.mock('@modelcontextprotocol/sdk/server/mcp.js', () => ({
-  McpServer: vi.fn(() => ({
-    tool: vi.fn(
-      (name: string, _desc: string, _schema: unknown, handler: (...args: unknown[]) => unknown) => {
-        capturedHandlers.set(name, handler);
-      },
-    ),
-  })),
+  McpServer: vi.fn(
+    class {
+      tool = vi.fn(
+        (
+          name: string,
+          _desc: string,
+          _schema: unknown,
+          handler: (...args: unknown[]) => unknown,
+        ) => {
+          capturedHandlers.set(name, handler);
+        },
+      );
+    },
+  ),
 }));
 
 describe('server', () => {

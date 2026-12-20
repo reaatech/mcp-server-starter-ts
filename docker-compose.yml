@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 
 services:
   # MCP Server
@@ -29,9 +29,9 @@ services:
     command:
       - "--config=/etc/otel-collector-config.yaml"
     ports:
-      - "4317:4317"   # OTLP gRPC
-      - "4318:4318"   # OTLP HTTP
-      - "8888:8888"   # Metrics
+      - "4317:4317" # OTLP gRPC
+      - "4318:4318" # OTLP HTTP
+      - "8888:8888" # Metrics
     volumes:
       - ./docker/otel-collector-config.yaml:/etc/otel-collector-config.yaml
     depends_on:
@@ -42,8 +42,8 @@ services:
   jaeger:
     image: jaegertracing/all-in-one:1.58
     ports:
-      - "16686:16686"  # Jaeger UI
-      - "4317:4317"    # OTLP gRPC (if not using collector)
+      - "16686:16686" # Jaeger UI
+      - "4317:4317" # OTLP gRPC (if not using collector)
     environment:
       - COLLECTOR_OTLP_ENABLED=true
 

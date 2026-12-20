@@ -108,20 +108,20 @@ Request
 
 ## Technology Choices
 
-| Layer | Choice | Rationale |
-|-------|--------|-----------|
-| Language | TypeScript 5.8+ | Type safety, ESM + CJS dual output |
-| Package Manager | pnpm 10 | Workspace monorepo, fast, disk-efficient |
-| Build | tsup + Turborepo | Fast ESM/CJS compilation, dependency-aware orchestration |
-| Lint/Format | Biome | Single tool, fast, no plugin config |
-| Testing | Vitest | Fast, Jest-compatible, native ESM |
-| HTTP Server | Express 5 | Enterprise standard, middleware ecosystem |
-| Validation | Zod 3 | Runtime schema validation, type inference |
-| Logging | Pino 9 | Structured JSON, fast, PII redaction |
-| Tracing | OpenTelemetry | Industry standard, backend-agnostic |
-| Auth | crypto.timingSafeEqual | Timing-attack-resistant comparison |
-| Versioning | Changesets | Multi-package versioning, auto-CHANGELOG |
-| CI | GitHub Actions + Turbo | Cached builds, matrix testing, provenance |
+| Layer           | Choice                 | Rationale                                                |
+| --------------- | ---------------------- | -------------------------------------------------------- |
+| Language        | TypeScript 5.8+        | Type safety, ESM + CJS dual output                       |
+| Package Manager | pnpm 10                | Workspace monorepo, fast, disk-efficient                 |
+| Build           | tsup + Turborepo       | Fast ESM/CJS compilation, dependency-aware orchestration |
+| Lint/Format     | Biome                  | Single tool, fast, no plugin config                      |
+| Testing         | Vitest                 | Fast, Jest-compatible, native ESM                        |
+| HTTP Server     | Express 5              | Enterprise standard, middleware ecosystem                |
+| Validation      | Zod 3                  | Runtime schema validation, type inference                |
+| Logging         | Pino 9                 | Structured JSON, fast, PII redaction                     |
+| Tracing         | OpenTelemetry          | Industry standard, backend-agnostic                      |
+| Auth            | crypto.timingSafeEqual | Timing-attack-resistant comparison                       |
+| Versioning      | Changesets             | Multi-package versioning, auto-CHANGELOG                 |
+| CI              | GitHub Actions + Turbo | Cached builds, matrix testing, provenance                |
 
 ## Design Principles
 

@@ -42,7 +42,11 @@ vi.mock('@opentelemetry/resources', () => ({
 }));
 
 vi.mock('@opentelemetry/sdk-metrics', () => ({
-  MeterProvider: vi.fn(() => mockMeterProviderInstance),
+  MeterProvider: vi.fn(
+    class {
+      shutdown = mockMeterProviderInstance.shutdown;
+    },
+  ),
   PeriodicExportingMetricReader: vi.fn(),
 }));
 

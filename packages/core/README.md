@@ -57,70 +57,79 @@ if (isProduction()) {
 
 ### Content Blocks
 
-| Export | Description |
-|--------|-------------|
-| `TextContentSchema` | `{ type: "text", text: string }` |
-| `ImageContentSchema` | `{ type: "image", data: string, mimeType: string }` |
-| `ResourceContentSchema` | `{ type: "resource", uri: string, mimeType?, text?, blob? }` |
-| `ContentBlockSchema` / `ContentBlock` | Union of all content block types |
-| `textContent(text)` | Factory: `{ type: "text", text }` |
-| `errorResponse(message)` | Factory: `{ content: [...], isError: true }` |
+| Export                                | Description                                                  |
+| ------------------------------------- | ------------------------------------------------------------ |
+| `TextContentSchema`                   | `{ type: "text", text: string }`                             |
+| `ImageContentSchema`                  | `{ type: "image", data: string, mimeType: string }`          |
+| `ResourceContentSchema`               | `{ type: "resource", uri: string, mimeType?, text?, blob? }` |
+| `ContentBlockSchema` / `ContentBlock` | Union of all content block types                             |
+| `textContent(text)`                   | Factory: `{ type: "text", text }`                            |
+| `errorResponse(message)`              | Factory: `{ content: [...], isError: true }`                 |
 
 ### Tool Response
 
-| Export | Description |
-|--------|-------------|
+| Export                                | Description                                      |
+| ------------------------------------- | ------------------------------------------------ |
 | `ToolResponseSchema` / `ToolResponse` | `{ content: ContentBlock[], isError?: boolean }` |
 
 ### Request & Session Types
 
-| Export | Description |
-|--------|-------------|
-| `RequestContext` | `requestId`, `sessionId?`, `idempotencyKey?`, `apiKey?`, `ipAddress?` |
-| `ToolContext` | `{ request: RequestContext, session?: SessionData }` |
-| `SessionData` | `{ id, createdAt, lastAccessedAt, metadata? }` |
-| `RateLimitState` | `{ tokens: number, lastRefill: number }` |
-| `IdempotencyEntry` | `{ key, response, statusCode, createdAt, ttl }` |
+| Export             | Description                                                           |
+| ------------------ | --------------------------------------------------------------------- |
+| `RequestContext`   | `requestId`, `sessionId?`, `idempotencyKey?`, `apiKey?`, `ipAddress?` |
+| `ToolContext`      | `{ request: RequestContext, session?: SessionData }`                  |
+| `SessionData`      | `{ id, createdAt, lastAccessedAt, metadata? }`                        |
+| `RateLimitState`   | `{ tokens: number, lastRefill: number }`                              |
+| `IdempotencyEntry` | `{ key, response, statusCode, createdAt, ttl }`                       |
 
 ### Health Status
 
-| Export | Description |
-|--------|-------------|
+| Export                                | Description                                                                     |
+| ------------------------------------- | ------------------------------------------------------------------------------- |
 | `HealthStatusSchema` / `HealthStatus` | `{ status: "healthy" \| "unhealthy", version, environment, uptime, timestamp }` |
 
 ### Environment Configuration
 
 ```typescript
-import { getEnvConfig, resetEnvConfigCache, envConfig, isProduction, isDevelopment, isTest } from '@reaatech/mcp-server-core';
+import {
+  getEnvConfig,
+  resetEnvConfigCache,
+  envConfig,
+  isProduction,
+  isDevelopment,
+  isTest,
+} from '@reaatech/mcp-server-core';
 ```
 
-| Export | Description |
-|--------|-------------|
-| `getEnvConfig()` | Parse and validate `process.env`, returns cached `EnvConfig` |
-| `envConfig` | Proxy accessor — lazy-loads on access, caches result |
-| `resetEnvConfigCache()` | Clear cache (for tests that mutate `process.env`) |
-| `isProduction()` | `envConfig.NODE_ENV === 'production'` |
-| `isDevelopment()` | `envConfig.NODE_ENV === 'development'` |
-| `isTest()` | `envConfig.NODE_ENV === 'test'` |
+| Export                  | Description                                                  |
+| ----------------------- | ------------------------------------------------------------ |
+| `getEnvConfig()`        | Parse and validate `process.env`, returns cached `EnvConfig` |
+| `envConfig`             | Proxy accessor — lazy-loads on access, caches result         |
+| `resetEnvConfigCache()` | Clear cache (for tests that mutate `process.env`)            |
+| `isProduction()`        | `envConfig.NODE_ENV === 'production'`                        |
+| `isDevelopment()`       | `envConfig.NODE_ENV === 'development'`                       |
+| `isTest()`              | `envConfig.NODE_ENV === 'test'`                              |
 
 #### `EnvConfig` Fields
 
-| Field | Type | Default | Description |
-|-------|------|---------|-------------|
-| `PORT` | `number` | `8080` | Server port |
-| `NODE_ENV` | `'development' \| 'production' \| 'test'` | `'development'` | Environment |
-| `CORS_ORIGIN` | `string` | `'*'` | CORS allowed origins |
-| `API_KEY` | `string \| undefined` | — | Shared secret for auth |
-| `AUTH_MODE` | `'api-key' \| 'bearer'` | `'api-key'` | Authentication mode |
-| `AUTH_BYPASS_IN_DEV` | `boolean` | `true` | Bypass auth in dev when no key |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | `string \| undefined` | — | OTLP collector URL |
-| `OTEL_SERVICE_NAME` | `string` | `'mcp-server'` | Service name for OTel |
-| `OTEL_RESOURCE_ATTRIBUTES` | `string \| undefined` | — | Additional OTel attributes |
-| `IDEMPOTENCY_TTL_MS` | `number` | `300000` | Idempotency cache TTL |
-| `RATE_LIMIT_RPM` | `number` | `60` | Rate limit per minute |
-| `LOG_LEVEL` | `'debug' \| 'info' \| 'warn' \| 'error'` | `'info'` | Log level |
-| `SESSION_TIMEOUT_MS` | `number` | `1800000` | Session expiry ms |
-| `SANITIZATION_DENY_PATTERNS` | `string \| undefined` | — | Extra deny patterns |
+| Field                         | Type                                      | Default         | Description                    |
+| ----------------------------- | ----------------------------------------- | --------------- | ------------------------------ |
+| `PORT`                        | `number`                                  | `8080`          | Server port                    |
+| `HOST`                        | `string`                                  | `'127.0.0.1'`   | Bind host                      |
+| `ALLOWED_HOSTS`               | `string`                                  | `''`            | Extra Host/Origin hostnames    |
+| `NODE_ENV`                    | `'development' \| 'production' \| 'test'` | `'development'` | Environment                    |
+| `CORS_ORIGIN`                 | `string`                                  | `'*'`           | CORS allowed origins           |
+| `API_KEY`                     | `string \| undefined`                     | —               | Shared secret for auth         |
+| `AUTH_MODE`                   | `'api-key' \| 'bearer'`                   | `'api-key'`     | Authentication mode            |
+| `AUTH_BYPASS_IN_DEV`          | `boolean`                                 | `true`          | Bypass auth in dev when no key |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | `string \| undefined`                     | —               | OTLP collector URL             |
+| `OTEL_SERVICE_NAME`           | `string`                                  | `'mcp-server'`  | Service name for OTel          |
+| `OTEL_RESOURCE_ATTRIBUTES`    | `string \| undefined`                     | —               | Additional OTel attributes     |
+| `IDEMPOTENCY_TTL_MS`          | `number`                                  | `300000`        | Idempotency cache TTL          |
+| `RATE_LIMIT_RPM`              | `number`                                  | `60`            | Rate limit per minute          |
+| `LOG_LEVEL`                   | `'debug' \| 'info' \| 'warn' \| 'error'`  | `'info'`        | Log level                      |
+| `SESSION_TIMEOUT_MS`          | `number`                                  | `1800000`       | Session expiry ms              |
+| `SANITIZATION_DENY_PATTERNS`  | `string \| undefined`                     | —               | Extra deny patterns            |
 
 ### Version Constants
 
@@ -128,12 +137,12 @@ import { getEnvConfig, resetEnvConfigCache, envConfig, isProduction, isDevelopme
 import { APP_VERSION, SERVICE_NAME, SERVICE_VERSION, SERVER_INFO } from '@reaatech/mcp-server-core';
 ```
 
-| Export | Description |
-|--------|-------------|
-| `APP_VERSION` | Current application version |
-| `SERVICE_NAME` | `'mcp-server-starter-ts'` |
-| `SERVICE_VERSION` | Same as `APP_VERSION` |
-| `SERVER_INFO` | `{ name: SERVICE_NAME, version: APP_VERSION }` |
+| Export            | Description                                    |
+| ----------------- | ---------------------------------------------- |
+| `APP_VERSION`     | Current application version                    |
+| `SERVICE_NAME`    | `'mcp-server-starter-ts'`                      |
+| `SERVICE_VERSION` | Same as `APP_VERSION`                          |
+| `SERVER_INFO`     | `{ name: SERVICE_NAME, version: APP_VERSION }` |
 
 ## Usage Pattern
 

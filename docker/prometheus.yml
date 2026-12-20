@@ -2,6 +2,6 @@ global:
   scrape_interval: 15s
 
 scrape_configs:
-  - job_name: 'mcp-servers'
+  - job_name: "mcp-servers"
     static_configs:
-      - targets: ['basic-server:8080']
+      - targets: ["basic-server:8080"]

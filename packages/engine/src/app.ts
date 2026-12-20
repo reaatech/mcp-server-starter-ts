@@ -12,6 +12,20 @@ import { rateLimitMiddleware } from './rate-limit.js';
 import { sanitizationMiddleware } from './sanitization.js';
 import { createMcpServer } from './server.js';
 
+function normalizeHostname(value: string): string {
+  const hostname = value.toLowerCase();
+  return hostname.startsWith('[') && hostname.endsWith(']') ? hostname.slice(1, -1) : hostname;
+}
+
+function requestHostname(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  try {
+    return normalizeHostname(new URL(`http://${value}`).hostname);
+  } catch {
+    return undefined;
+  }
+}
+
 export async function createApp(): Promise<express.Express> {
   await initObservability();
 
@@ -26,6 +40,30 @@ export async function createApp(): Promise<express.Express> {
       contentSecurityPolicy: false,
     }),
   );
+  const allowedHosts = new Set(
+    ['127.0.0.1', 'localhost', '::1', envConfig.HOST, ...envConfig.ALLOWED_HOSTS.split(',')]
+      .map((host) => host.trim())
+      .filter(Boolean)
+      .map(normalizeHostname),
+  );
+  app.use((req, res, next) => {
+    const hostname = requestHostname(req.headers.host);
+    if (!hostname || !allowedHosts.has(hostname)) {
+      res.status(403).json({ error: 'Forbidden Host header' });
+      return;
+    }
+    if (req.headers.origin) {
+      try {
+        if (!allowedHosts.has(normalizeHostname(new URL(req.headers.origin).hostname))) {
+          throw new Error('Untrusted origin');
+        }
+      } catch {
+        res.status(403).json({ error: 'Forbidden Origin header' });
+        return;
+      }
+    }
+    next();
+  });
   app.use(
     cors({
       origin:
@@ -74,8 +112,8 @@ export async function createApp(): Promise<express.Express> {
     res.json({ status: 'alive' });
   });
 
-  app.use(authMiddleware());
   app.use(rateLimitMiddleware());
+  app.use(authMiddleware());
   app.use(idempotencyMiddleware());
   app.use(sanitizationMiddleware());
 
@@ -105,9 +143,10 @@ export async function createApp(): Promise<express.Express> {
 export async function startServer(): Promise<void> {
   const app = await createApp();
 
-  const server = app.listen(envConfig.PORT, () => {
+  const server = app.listen(envConfig.PORT, envConfig.HOST, () => {
     logger.info(
       {
+        host: envConfig.HOST,
         port: envConfig.PORT,
         environment: envConfig.NODE_ENV,
         version: APP_VERSION,

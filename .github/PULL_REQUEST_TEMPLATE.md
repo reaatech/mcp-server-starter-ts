@@ -1,33 +1,27 @@
 ## Description
 
-<!-- Provide a brief description of the changes in this PR -->
+Brief description of changes.
 
 ## Type of Change
 
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Breaking change
+- [ ] Security fix
+- [ ] Dependency / toolchain update
+- [ ] CI / release
 - [ ] Documentation update
-- [ ] Performance improvement
-- [ ] Refactoring (no functional changes)
-
-## Checklist
-
-- [ ] My code follows the code style of this project
-- [ ] I have performed a self-review of my code
-- [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have added tests that prove my fix is effective or that my feature works
-- [ ] All new and existing tests passed
-- [ ] I have updated the documentation accordingly
-- [ ] My changes generate no new warnings
-- [ ] Any dependent changes have been merged and published
 
 ## Testing
 
-<!-- Describe how you tested your changes -->
+- [ ] Tests added/updated
+- [ ] All tests pass (`pnpm test`)
+- [ ] Coverage meets requirements (`pnpm test:coverage`)
 
-## Related Issues
+## Checklist
 
-<!-- Link any related issues here -->
-
-Fixes #
+- [ ] Code follows project style guidelines (`pnpm lint`, `pnpm format:check`)
+- [ ] TypeScript compiles without errors (`pnpm typecheck`)
+- [ ] Changeset added for every published package this changes (`pnpm changeset`)
+- [ ] Self-review completed
+- [ ] Documentation updated

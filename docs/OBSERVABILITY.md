@@ -19,6 +19,7 @@ docker compose up
 ```
 
 This starts:
+
 - **MCP Server** — `http://localhost:8080`
 - **Jaeger UI** — `http://localhost:16686` (traces)
 - **Prometheus** — `http://localhost:9090` (metrics)
@@ -30,6 +31,7 @@ This starts:
 3. Click "Find Traces"
 
 Each tool invocation creates a span with:
+
 - Tool name
 - Input/output sizes
 - Duration
@@ -60,13 +62,13 @@ export OTEL_SERVICE_NAME=my-mcp-server
 
 The OTLP exporter works with:
 
-| Backend | Configuration |
-|---------|--------------|
-| Datadog | `OTEL_EXPORTER_OTLP_ENDPOINT=https://api.datadoghq.com` |
-| Grafana Tempo | Native OTLP support |
-| Jaeger | Native OTLP support |
-| New Relic | `OTEL_EXPORTER_OTLP_ENDPOINT=https://otlp.nr-data.net` |
-| Honeycomb | `OTEL_EXPORTER_OTLP_ENDPOINT=https://api.honeycomb.io` |
+| Backend       | Configuration                                           |
+| ------------- | ------------------------------------------------------- |
+| Datadog       | `OTEL_EXPORTER_OTLP_ENDPOINT=https://api.datadoghq.com` |
+| Grafana Tempo | Native OTLP support                                     |
+| Jaeger        | Native OTLP support                                     |
+| New Relic     | `OTEL_EXPORTER_OTLP_ENDPOINT=https://otlp.nr-data.net`  |
+| Honeycomb     | `OTEL_EXPORTER_OTLP_ENDPOINT=https://api.honeycomb.io`  |
 
 ### Cloud-Specific Setup
 
@@ -117,20 +119,17 @@ All logs are JSON with these standard fields:
 ```typescript
 import { logger } from '../observability/logger.js';
 
-logger.info(
-  { tool: 'echo', durationMs: 42, inputSize: 100 },
-  'Tool execution completed'
-);
+logger.info({ tool: 'echo', durationMs: 42, inputSize: 100 }, 'Tool execution completed');
 ```
 
 ### Log Levels
 
-| Level | Use Case |
-|-------|----------|
-| `error` | Unrecoverable errors, exceptions |
-| `warn` | Recoverable errors, degraded functionality |
-| `info` | Important business events |
-| `debug` | Detailed diagnostic information |
+| Level   | Use Case                                   |
+| ------- | ------------------------------------------ |
+| `error` | Unrecoverable errors, exceptions           |
+| `warn`  | Recoverable errors, degraded functionality |
+| `info`  | Important business events                  |
+| `debug` | Detailed diagnostic information            |
 
 ### Configure Log Level
 
@@ -142,18 +141,18 @@ export LOG_LEVEL=debug
 
 ### Tool Metrics
 
-| Metric | Type | Labels | Description |
-|--------|------|--------|-------------|
-| `mcp.tool.invocations` | Counter | `tool`, `status` | Total tool invocations |
-| `mcp.tool.duration` | Histogram | `tool` | Tool execution duration (P50/P90/P99) |
+| Metric                 | Type      | Labels           | Description                           |
+| ---------------------- | --------- | ---------------- | ------------------------------------- |
+| `mcp.tool.invocations` | Counter   | `tool`, `status` | Total tool invocations                |
+| `mcp.tool.duration`    | Histogram | `tool`           | Tool execution duration (P50/P90/P99) |
 
 ### Server Metrics
 
-| Metric | Type | Labels | Description |
-|--------|------|--------|-------------|
-| `mcp.server.active_sessions` | Gauge | — | Current active sessions |
-| `mcp.server.errors` | Counter | `error_type` | Total errors by type |
-| `mcp.transport.requests` | Counter | `transport`, `status` | Transport-level requests |
+| Metric                       | Type    | Labels                | Description              |
+| ---------------------------- | ------- | --------------------- | ------------------------ |
+| `mcp.server.active_sessions` | Gauge   | —                     | Current active sessions  |
+| `mcp.server.errors`          | Counter | `error_type`          | Total errors by type     |
+| `mcp.transport.requests`     | Counter | `transport`, `status` | Transport-level requests |
 
 ### Custom Metrics
 

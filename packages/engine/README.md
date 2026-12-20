@@ -77,6 +77,7 @@ app.listen(8080);
 ```
 
 Steps performed:
+
 1. Initializes OpenTelemetry (tracing + metrics)
 2. Discovers and registers tools via `@reaatech/mcp-server-tools`
 3. Mounts security middleware (Helmet, CORS, JSON body parsing)
@@ -125,52 +126,54 @@ app.use(sanitizationMiddleware());
 
 ### Utility Functions
 
-| Export | Returns | Description |
-|--------|---------|-------------|
-| `getServerVersion()` | `string` | Current server version |
-| `getServerName()` | `string` | Server name (`mcp-server-starter-ts`) |
-| `clearRateLimitStore()` | `void` | Clear rate limit state (for testing) |
-| `clearIdempotencyCache()` | `void` | Clear idempotency cache (for testing) |
-| `getIdempotencyCacheSize()` | `number` | Current cache entry count |
-| `sanitizeString(input, patterns?)` | `{ sanitized, stripped }` | Sanitize a string |
-| `sanitizeObject(obj, patterns)` | `{ sanitized, stripped }` | Recursively sanitize an object |
+| Export                             | Returns                   | Description                           |
+| ---------------------------------- | ------------------------- | ------------------------------------- |
+| `getServerVersion()`               | `string`                  | Current server version                |
+| `getServerName()`                  | `string`                  | Server name (`mcp-server-starter-ts`) |
+| `clearRateLimitStore()`            | `void`                    | Clear rate limit state (for testing)  |
+| `clearIdempotencyCache()`          | `void`                    | Clear idempotency cache (for testing) |
+| `getIdempotencyCacheSize()`        | `number`                  | Current cache entry count             |
+| `sanitizeString(input, patterns?)` | `{ sanitized, stripped }` | Sanitize a string                     |
+| `sanitizeObject(obj, patterns)`    | `{ sanitized, stripped }` | Recursively sanitize an object        |
 
 ## Middleware Pipeline
 
-| Order | Middleware | Description |
-|-------|-----------|-------------|
-| 1 | **Auth** | Validates API key or Bearer token. Attaches `RequestContext` to `req`. Skips in dev when no key configured. |
-| 2 | **Rate Limit** | Token bucket per client (keyed by hashed API key or IP). Returns `429` with `Retry-After`. |
-| 3 | **Idempotency** | Deduplicates requests with `Idempotency-Key` header. Returns cached response for duplicates within TTL. |
-| 4 | **Sanitization** | Strips known prompt-injection patterns from request bodies. Logs sanitization events. |
+| Order | Middleware       | Description                                                                                                 |
+| ----- | ---------------- | ----------------------------------------------------------------------------------------------------------- |
+| 1     | **Auth**         | Validates API key or Bearer token. Attaches `RequestContext` to `req`. Skips in dev when no key configured. |
+| 2     | **Rate Limit**   | Token bucket per client (keyed by hashed API key or IP). Returns `429` with `Retry-After`.                  |
+| 3     | **Idempotency**  | Deduplicates requests with `Idempotency-Key` header. Returns cached response for duplicates within TTL.     |
+| 4     | **Sanitization** | Strips known prompt-injection patterns from request bodies. Logs sanitization events.                       |
 
 ## Configuration
 
 All configuration is read from `@reaatech/mcp-server-core`'s validated environment:
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `PORT` | `8080` | Server port |
-| `NODE_ENV` | `development` | Environment |
-| `CORS_ORIGIN` | `*` | CORS allowed origin(s) |
-| `API_KEY` | — | Shared secret for auth (required in production) |
-| `AUTH_MODE` | `api-key` | `api-key` or `bearer` |
-| `AUTH_BYPASS_IN_DEV` | `true` | Skip auth in dev when no key configured |
-| `RATE_LIMIT_RPM` | `60` | Requests per minute per client |
-| `IDEMPOTENCY_TTL_MS` | `300000` | Cache TTL for idempotent requests |
-| `SESSION_TIMEOUT_MS` | `1800000` | Session expiry |
-| `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, or `error` |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | — | OTLP collector URL |
-| `OTEL_SERVICE_NAME` | `mcp-server` | Service name for OTel |
-| `SANITIZATION_DENY_PATTERNS` | — | Extra patterns for sanitization |
+| Variable                      | Default       | Description                                     |
+| ----------------------------- | ------------- | ----------------------------------------------- |
+| `PORT`                        | `8080`        | Server port                                     |
+| `HOST`                        | `127.0.0.1`   | Bind host; non-loopback requires API_KEY        |
+| `ALLOWED_HOSTS`               | —             | Additional Host/Origin hostnames                |
+| `NODE_ENV`                    | `development` | Environment                                     |
+| `CORS_ORIGIN`                 | `*`           | CORS allowed origin(s)                          |
+| `API_KEY`                     | —             | Shared secret for auth (required in production) |
+| `AUTH_MODE`                   | `api-key`     | `api-key` or `bearer`                           |
+| `AUTH_BYPASS_IN_DEV`          | `true`        | Skip auth in dev when no key configured         |
+| `RATE_LIMIT_RPM`              | `60`          | Requests per minute per client                  |
+| `IDEMPOTENCY_TTL_MS`          | `300000`      | Cache TTL for idempotent requests               |
+| `SESSION_TIMEOUT_MS`          | `1800000`     | Session expiry                                  |
+| `LOG_LEVEL`                   | `info`        | `debug`, `info`, `warn`, or `error`             |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | —             | OTLP collector URL                              |
+| `OTEL_SERVICE_NAME`           | `mcp-server`  | Service name for OTel                           |
+| `SANITIZATION_DENY_PATTERNS`  | —             | Extra patterns for sanitization                 |
 
 ## Health Endpoints
 
-| Endpoint | Response | Description |
-|----------|----------|-------------|
-| `GET /health` | `{ status, version, environment, uptime, timestamp, checks: { readiness, liveness, memory } }` | Full diagnostics |
-| `GET /ready` | `{ status: "ready" }` | Readiness probe for orchestrators |
-| `GET /live` | `{ status: "alive" }` | Liveness probe for orchestrators |
+| Endpoint      | Response                                                                                       | Description                       |
+| ------------- | ---------------------------------------------------------------------------------------------- | --------------------------------- |
+| `GET /health` | `{ status, version, environment, uptime, timestamp, checks: { readiness, liveness, memory } }` | Full diagnostics                  |
+| `GET /ready`  | `{ status: "ready" }`                                                                          | Readiness probe for orchestrators |
+| `GET /live`   | `{ status: "alive" }`                                                                          | Liveness probe for orchestrators  |
 
 ## Error Handling
 

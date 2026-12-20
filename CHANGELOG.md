@@ -8,16 +8,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.1.0] - 2026-06-13
 
 ### Added
+
 - `@reaatech/mcp-server-transport`: framework-agnostic Streamable HTTP core plus first-class **Fastify** support via the `fastifyStreamableHTTP` plugin (and a `mountStreamableHTTPFastify` convenience wrapper). The plugin calls `reply.hijack()` and hands the raw socket to the SDK transport so Fastify never serializes or auto-closes JSON/SSE responses.
 - `@reaatech/mcp-server-transport`: exported framework-neutral handlers (`handleStreamableHTTPRequest`, `handleStreamableHTTPDelete`) for building custom adapters.
 
 ### Changed
+
 - `@reaatech/mcp-server-transport`: refactored into a framework-agnostic core (raw Node `req`/`res` + parsed body + shared session store) with thin Express/Fastify adapters. The existing `mountStreamableHTTP(app, serverFactory)` Express API is unchanged and now delegates to the core; sessions are shared across adapters.
 - `@reaatech/mcp-server-transport`: relaxed `zod` from a hard `^4.4.3` dependency to an optional peer range `^3.23 || ^4`; `express` and `fastify` are now optional peer dependencies. Consumers are no longer forced onto zod 4.
 
 ## [1.0.0] - 2026-04-18
 
 ### Added
+
 - MCP server with StreamableHTTP and SSE transports
 - Tool system with auto-discovery from `src/tools/*.tool.ts`
 - Middleware pipeline (auth, rate-limit, idempotency, sanitization)
@@ -34,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Unit and E2E test coverage with 80% threshold
 
 ### Security
+
 - API key and Bearer token authentication
 - Constant-time comparison to prevent timing attacks
 - Token bucket rate limiting per-client

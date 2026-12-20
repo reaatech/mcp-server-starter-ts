@@ -2,11 +2,11 @@ services:
   redis:
     image: redis:7-alpine
     ports:
-      - '6379:6379'
+      - "6379:6379"
     volumes:
       - redis-data:/data
     healthcheck:
-      test: ['CMD', 'redis-cli', 'ping']
+      test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       timeout: 3s
       retries: 5
@@ -16,25 +16,28 @@ services:
       context: ..
       dockerfile: docker/Dockerfile
     ports:
-      - '8080:8080'
+      - "8080:8080"
     environment:
       - PORT=8080
+      - HOST=0.0.0.0
+      - ALLOWED_HOSTS=localhost,127.0.0.1
+      - API_KEY=${API_KEY:-compose-local-only-key}
 
   prometheus:
     image: prom/prometheus:v2.55.0
     ports:
-      - '9090:9090'
+      - "9090:9090"
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus-data:/prometheus
     command:
-      - '--config.file=/etc/prometheus/prometheus.yml'
-      - '--storage.tsdb.path=/prometheus'
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
 
   grafana:
     image: grafana/grafana:11.3.0
     ports:
-      - '3001:3000'
+      - "3001:3000"
     volumes:
       - grafana-data:/var/lib/grafana
     environment:

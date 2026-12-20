@@ -6,9 +6,9 @@ Basic echo capability that returns the input message back to the caller — use 
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `echo` | `{ message: string }` | `{ text: string }` | None |
+| Tool   | Input Schema          | Output             | Rate Limit |
+| ------ | --------------------- | ------------------ | ---------- |
+| `echo` | `{ message: string }` | `{ text: string }` | None       |
 
 ### Tool Details
 
@@ -16,16 +16,18 @@ Basic echo capability that returns the input message back to the caller — use 
 **Source:** `packages/tools/src/echo.tool.ts`
 
 **Input Schema (Zod):**
+
 ```typescript
 z.object({
   message: z.string().describe('The message to echo back'),
-})
+});
 ```
 
 **Output:**
+
 ```typescript
 {
-  content: [{ type: 'text', text: string }]
+  content: [{ type: 'text', text: string }];
 }
 ```
 
@@ -35,6 +37,7 @@ z.object({
 
 - **User intent:** Test that the MCP connection is working
 - **Tool call:**
+
   ```json
   {
     "method": "tools/call",
@@ -45,6 +48,7 @@ z.object({
   }
   ```
 - **Expected response:**
+
   ```json
   {
     "result": {
@@ -57,6 +61,7 @@ z.object({
 
 - **User intent:** Verify handling of Unicode and special characters
 - **Tool call:**
+
   ```json
   {
     "method": "tools/call",
@@ -67,6 +72,7 @@ z.object({
   }
   ```
 - **Expected response:**
+
   ```json
   {
     "result": {
@@ -74,16 +80,17 @@ z.object({
     }
   }
   ```
+
   Note: The sanitization middleware in `@reaatech/mcp-server-engine` strips dangerous patterns like `<script>` tags from the input before it reaches the tool.
 
 ## Error Handling
 
 ### Known Failure Modes
 
-| Error | Cause | Recovery |
-|-------|-------|----------|
-| `ValidationError` | Missing or invalid `message` field | Client should provide a valid string |
-| `RateLimitError` | Too many requests (if rate limiting enabled) | Retry after delay |
+| Error             | Cause                                        | Recovery                             |
+| ----------------- | -------------------------------------------- | ------------------------------------ |
+| `ValidationError` | Missing or invalid `message` field           | Client should provide a valid string |
+| `RateLimitError`  | Too many requests (if rate limiting enabled) | Retry after delay                    |
 
 ### Recovery Strategies
 

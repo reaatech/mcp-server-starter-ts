@@ -53,7 +53,13 @@ export default defineTool({
 ### Registering Tools
 
 ```typescript
-import { registerTool, getTools, getTool, discoverTools, clearTools } from '@reaatech/mcp-server-tools';
+import {
+  registerTool,
+  getTools,
+  getTool,
+  discoverTools,
+  clearTools,
+} from '@reaatech/mcp-server-tools';
 
 // Manual registration
 registerTool(myTool);
@@ -75,9 +81,9 @@ clearTools();
 
 ```typescript
 interface ToolDefinition {
-  name: string;                                              // Unique tool identifier
-  description: string;                                       // Human-readable for the LLM
-  inputSchema: z.ZodObject<z.ZodRawShape>;                   // Zod schema for input validation
+  name: string; // Unique tool identifier
+  description: string; // Human-readable for the LLM
+  inputSchema: z.ZodObject<z.ZodRawShape>; // Zod schema for input validation
   handler: (args: Record<string, unknown>, context: ToolContext) => Promise<ToolResponse>;
 }
 ```

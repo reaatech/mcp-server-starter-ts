@@ -62,6 +62,18 @@ describe('app', () => {
       expect(res.body).toEqual({ status: 'alive' });
     });
 
+    it('rejects untrusted Host headers', async () => {
+      const app = await createApp();
+      const res = await supertest(app).get('/health').set('Host', 'evil.example');
+      expect(res.status).toBe(403);
+    });
+
+    it('rejects untrusted Origin headers', async () => {
+      const app = await createApp();
+      const res = await supertest(app).get('/health').set('Origin', 'http://evil.example');
+      expect(res.status).toBe(403);
+    });
+
     it('returns 404 for unknown routes', async () => {
       const app = await createApp();
       const res = await supertest(app).get('/nonexistent');

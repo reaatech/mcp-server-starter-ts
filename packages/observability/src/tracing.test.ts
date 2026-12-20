@@ -55,7 +55,12 @@ vi.mock('@opentelemetry/resources', () => ({
 }));
 
 vi.mock('@opentelemetry/sdk-node', () => ({
-  NodeSDK: vi.fn(() => mockNodeSdkInstance),
+  NodeSDK: vi.fn(
+    class {
+      start = mockNodeSdkInstance.start;
+      shutdown = mockNodeSdkInstance.shutdown;
+    },
+  ),
 }));
 
 vi.mock('./metrics.js', () => ({
