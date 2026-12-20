@@ -87,7 +87,7 @@ describe('rate-limit', () => {
       expect(res.set).toHaveBeenCalledWith('X-RateLimit-Remaining', '59');
     });
 
-    it('uses x-api-key header for client identification', () => {
+    it('applies the same IP limit when an API key is present', () => {
       const req = mockReq({ headers: { 'x-api-key': 'my-api-key' } });
       const res = mockRes();
       const next = mockNext();
@@ -97,7 +97,7 @@ describe('rate-limit', () => {
       expect(next).toHaveBeenCalledOnce();
     });
 
-    it('uses authorization header for client identification when no api key', () => {
+    it('applies the same IP limit when authorization is present', () => {
       const req = mockReq({ headers: { authorization: 'Bearer token123' } });
       const res = mockRes();
       const next = mockNext();
@@ -164,12 +164,12 @@ describe('rate-limit', () => {
     it('tracks different clients independently', () => {
       const middleware = rateLimitMiddleware();
 
-      const req1 = mockReq({ headers: { 'x-api-key': 'client-a' } });
+      const req1 = mockReq({ ip: '10.0.0.1' });
       const res1 = mockRes();
       const next1 = mockNext();
       middleware(req1, res1, next1);
 
-      const req2 = mockReq({ headers: { 'x-api-key': 'client-b' } });
+      const req2 = mockReq({ ip: '10.0.0.2' });
       const res2 = mockRes();
       const next2 = mockNext();
       middleware(req2, res2, next2);

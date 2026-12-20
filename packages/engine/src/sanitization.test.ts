@@ -118,6 +118,12 @@ describe('sanitization', () => {
       expect(result.stripped).toContain('script tags');
     });
 
+    it('handles long malformed script elements without regex backtracking', () => {
+      const result = sanitizeString(`<script ${'x'.repeat(50_000)}>alert(1)</script>safe`);
+      expect(result.sanitized).toBe('safe');
+      expect(result.stripped).toContain('script tags');
+    });
+
     it('handles inline event handlers without quotes', () => {
       const result = sanitizeString('<div onclick=alert(1)>x</div>');
       expect(result.stripped).toContain('inline event handlers (unquoted)');
@@ -127,30 +133,30 @@ describe('sanitization', () => {
   describe('sanitizeObject', () => {
     it('sanitizes object string values', () => {
       const input = { name: '<script>evil()</script>', age: 30 };
-      const patterns = [{ pattern: /<script[^>]*>.*?<\/script>/gi, description: 'script' }];
+      const patterns = [];
       const result = sanitizeObject(input, patterns);
       expect(result.sanitized).toEqual({ name: '', age: 30 });
-      expect(result.stripped).toEqual(['script']);
+      expect(result.stripped).toEqual(['script tags']);
     });
 
     it('sanitizes deeply nested objects', () => {
       const input = {
         meta: { description: '<script>evil()</script>' },
       };
-      const patterns = [{ pattern: /<script[^>]*>.*?<\/script>/gi, description: 'script' }];
+      const patterns = [];
       const result = sanitizeObject(input, patterns);
       expect(result.sanitized).toEqual({ meta: { description: '' } });
-      expect(result.stripped).toEqual(['script']);
+      expect(result.stripped).toEqual(['script tags']);
     });
 
     it('sanitizes arrays', () => {
       const input = {
         items: ['good', '<script>evil()</script>'],
       };
-      const patterns = [{ pattern: /<script[^>]*>.*?<\/script>/gi, description: 'script' }];
+      const patterns = [];
       const result = sanitizeObject(input, patterns);
       expect(result.sanitized).toEqual({ items: ['good', ''] });
-      expect(result.stripped).toEqual(['script']);
+      expect(result.stripped).toEqual(['script tags']);
     });
 
     it('handles null values', () => {
@@ -180,7 +186,7 @@ describe('sanitization', () => {
 
     it('handles array at root level', () => {
       const input = ['<script>evil()</script>', 'clean'];
-      const patterns = [{ pattern: /<script[^>]*>.*?<\/script>/gi, description: 'script' }];
+      const patterns = [];
       const result = sanitizeObject(input, patterns);
       expect(result.sanitized).toEqual(['', 'clean']);
     });

@@ -139,7 +139,7 @@ Every tool call is wrapped in an OpenTelemetry span. Metrics are recorded automa
 
 ### 4. Defense in Depth
 
-Security is applied in layers: transport encryption (expected in deployment) → authentication → rate limiting → request deduplication → input sanitization → schema validation.
+Security is applied in layers: transport encryption (expected in deployment) → rate limiting → authentication → request deduplication → input sanitization → schema validation.
 
 ### 5. Convention over Configuration
 

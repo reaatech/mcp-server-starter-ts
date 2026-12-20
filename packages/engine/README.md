@@ -155,7 +155,7 @@ All configuration is read from `@reaatech/mcp-server-core`'s validated environme
 | `HOST`                        | `127.0.0.1`   | Bind host; non-loopback requires API_KEY        |
 | `ALLOWED_HOSTS`               | —             | Additional Host/Origin hostnames                |
 | `NODE_ENV`                    | `development` | Environment                                     |
-| `CORS_ORIGIN`                 | `*`           | CORS allowed origin(s)                          |
+| `CORS_ORIGIN`                 | —             | Additional explicit CORS origins                |
 | `API_KEY`                     | —             | Shared secret for auth (required in production) |
 | `AUTH_MODE`                   | `api-key`     | `api-key` or `bearer`                           |
 | `AUTH_BYPASS_IN_DEV`          | `true`        | Skip auth in dev when no key configured         |

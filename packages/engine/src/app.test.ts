@@ -44,6 +44,7 @@ describe('app', () => {
         readiness: 'ready',
         liveness: 'alive',
       });
+      expect(res.headers['content-security-policy']).toContain('default-src');
     });
 
     it('GET /ready returns ready status', async () => {

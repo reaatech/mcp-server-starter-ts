@@ -53,7 +53,7 @@ describe('getEnvConfig', () => {
     const config = getEnvConfig();
     expect(config.PORT).toBe(8080);
     expect(config.HOST).toBe('127.0.0.1');
-    expect(config.CORS_ORIGIN).toBe('*');
+    expect(config.CORS_ORIGIN).toBe('');
     expect(config.AUTH_MODE).toBe('api-key');
     expect(config.AUTH_BYPASS_IN_DEV).toBe(true);
     expect(config.OTEL_SERVICE_NAME).toBe('mcp-server');

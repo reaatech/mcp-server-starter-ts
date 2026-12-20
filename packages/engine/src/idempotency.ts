@@ -49,12 +49,7 @@ function getIdempotencyKey(req: Request): string | undefined {
 }
 
 function getRequestFingerprint(req: Request): string {
-  const actor =
-    (req.headers['x-api-key'] as string | undefined) ??
-    (req.headers.authorization as string | undefined) ??
-    req.ip ??
-    req.socket?.remoteAddress ??
-    'unknown';
+  const actor = req.ip ?? req.socket?.remoteAddress ?? 'unknown';
   const body = req.body === undefined ? '' : JSON.stringify(req.body);
 
   return createHash('sha256')

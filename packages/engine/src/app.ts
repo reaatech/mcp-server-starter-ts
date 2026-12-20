@@ -35,17 +35,21 @@ export async function createApp(): Promise<express.Express> {
 
   const app = express();
 
-  app.use(
-    helmet({
-      contentSecurityPolicy: false,
-    }),
-  );
+  app.use(helmet());
+  const configuredOrigins = envConfig.CORS_ORIGIN.split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
   const allowedHosts = new Set(
     ['127.0.0.1', 'localhost', '::1', envConfig.HOST, ...envConfig.ALLOWED_HOSTS.split(',')]
       .map((host) => host.trim())
       .filter(Boolean)
       .map(normalizeHostname),
   );
+  for (const origin of configuredOrigins) {
+    try {
+      allowedHosts.add(normalizeHostname(new URL(origin).hostname));
+    } catch {}
+  }
   app.use((req, res, next) => {
     const hostname = requestHostname(req.headers.host);
     if (!hostname || !allowedHosts.has(hostname)) {
@@ -66,8 +70,20 @@ export async function createApp(): Promise<express.Express> {
   });
   app.use(
     cors({
-      origin:
-        envConfig.CORS_ORIGIN === '*' ? '*' : envConfig.CORS_ORIGIN.split(',').map((s) => s.trim()),
+      origin: (origin, callback) => {
+        if (!origin) {
+          callback(null, true);
+          return;
+        }
+        try {
+          const allowed =
+            configuredOrigins.includes(origin) ||
+            allowedHosts.has(normalizeHostname(new URL(origin).hostname));
+          callback(null, allowed);
+        } catch {
+          callback(null, false);
+        }
+      },
       methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
       allowedHeaders: [
         'Content-Type',

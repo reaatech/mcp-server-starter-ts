@@ -106,7 +106,7 @@ const app = await createApp();
 app.listen(8080);
 ```
 
-The server framework applies `authMiddleware()` as the first step in the middleware pipeline, before rate limiting, idempotency, and sanitization.
+The server framework applies rate limiting before `authMiddleware()`, followed by idempotency and sanitization.
 
 ## Related Packages
 
