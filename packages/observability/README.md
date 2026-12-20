@@ -57,16 +57,22 @@ recordToolInvocation({
 ### Logger
 
 ```typescript
-import { logger, createRequestLogger, logToolExecution, logMiddlewareEvent, safeLog } from '@reaatech/mcp-server-observability';
+import {
+  logger,
+  createRequestLogger,
+  logToolExecution,
+  logMiddlewareEvent,
+  safeLog,
+} from '@reaatech/mcp-server-observability';
 ```
 
-| Export | Description |
-|--------|-------------|
-| `logger` | Base Pino logger instance (pre-configured with redaction) |
-| `createRequestLogger(context, fields?)` | Returns a child logger with `request_id` and `session_id` bound |
-| `logToolExecution({ toolName, action, durationMs, success, error?, context })` | Standardized tool execution event |
-| `logMiddlewareEvent({ middleware, action, success, details?, context? })` | Standardized middleware event |
-| `safeLog({ event, userId?, ...rest })` | Logs event with user ID hashed for PII safety |
+| Export                                                                         | Description                                                     |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| `logger`                                                                       | Base Pino logger instance (pre-configured with redaction)       |
+| `createRequestLogger(context, fields?)`                                        | Returns a child logger with `request_id` and `session_id` bound |
+| `logToolExecution({ toolName, action, durationMs, success, error?, context })` | Standardized tool execution event                               |
+| `logMiddlewareEvent({ middleware, action, success, details?, context? })`      | Standardized middleware event                                   |
+| `safeLog({ event, userId?, ...rest })`                                         | Logs event with user ID hashed for PII safety                   |
 
 #### Logger Behavior
 
@@ -95,49 +101,62 @@ reqLogger.info('Processing request');
 ### Tracing
 
 ```typescript
-import { initObservability, shutdownObservability, getTracer, withSpan, setSpanAttributes } from '@reaatech/mcp-server-observability';
+import {
+  initObservability,
+  shutdownObservability,
+  getTracer,
+  withSpan,
+  setSpanAttributes,
+} from '@reaatech/mcp-server-observability';
 ```
 
-| Export | Description |
-|--------|-------------|
-| `initObservability()` | Initialize the OpenTelemetry SDK (tracing + metrics). No-op if `OTEL_EXPORTER_OTLP_ENDPOINT` is not set. |
-| `shutdownObservability()` | Gracefully shut down the SDK, flushing pending spans |
-| `getTracer()` | Returns an OpenTelemetry tracer instance |
-| `withSpan(name, fn, attributes?)` | Execute `fn` within a traced span. On error, marks span as failed and records the exception. |
-| `setSpanAttributes(attributes)` | Set key-value attributes on the currently active span |
+| Export                            | Description                                                                                              |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `initObservability()`             | Initialize the OpenTelemetry SDK (tracing + metrics). No-op if `OTEL_EXPORTER_OTLP_ENDPOINT` is not set. |
+| `shutdownObservability()`         | Gracefully shut down the SDK, flushing pending spans                                                     |
+| `getTracer()`                     | Returns an OpenTelemetry tracer instance                                                                 |
+| `withSpan(name, fn, attributes?)` | Execute `fn` within a traced span. On error, marks span as failed and records the exception.             |
+| `setSpanAttributes(attributes)`   | Set key-value attributes on the currently active span                                                    |
 
 #### Configuration
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | — | OTLP collector URL (set to enable tracing) |
-| `OTEL_SERVICE_NAME` | `mcp-server` | Service name in traces |
-| `OTEL_RESOURCE_ATTRIBUTES` | — | Comma-separated `key=value` pairs (e.g. `team=ai,region=us-east-1`) |
+| Variable                      | Default      | Description                                                         |
+| ----------------------------- | ------------ | ------------------------------------------------------------------- |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | —            | OTLP collector URL (set to enable tracing)                          |
+| `OTEL_SERVICE_NAME`           | `mcp-server` | Service name in traces                                              |
+| `OTEL_RESOURCE_ATTRIBUTES`    | —            | Comma-separated `key=value` pairs (e.g. `team=ai,region=us-east-1`) |
 
 ### Metrics
 
 ```typescript
-import { initMetrics, recordToolInvocation, recordError, setActiveSessionCount, recordTransportRequest, shutdownMetrics } from '@reaatech/mcp-server-observability';
+import {
+  initMetrics,
+  recordToolInvocation,
+  recordError,
+  setActiveSessionCount,
+  recordTransportRequest,
+  shutdownMetrics,
+} from '@reaatech/mcp-server-observability';
 ```
 
-| Export | Description |
-|--------|-------------|
-| `initMetrics()` | Initialize OTLP metric exporter. Called automatically by `initObservability()`. |
-| `recordToolInvocation({ toolName, status, durationMs })` | Increment tool invocation counter + record duration histogram |
-| `recordError({ errorType, toolName? })` | Increment error counter by type and optional tool name |
-| `setActiveSessionCount(count)` | Update active session gauge (delta-based) |
-| `recordTransportRequest({ transport, status })` | Increment transport request counter |
-| `shutdownMetrics()` | Shut down the metrics provider |
+| Export                                                   | Description                                                                     |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `initMetrics()`                                          | Initialize OTLP metric exporter. Called automatically by `initObservability()`. |
+| `recordToolInvocation({ toolName, status, durationMs })` | Increment tool invocation counter + record duration histogram                   |
+| `recordError({ errorType, toolName? })`                  | Increment error counter by type and optional tool name                          |
+| `setActiveSessionCount(count)`                           | Update active session gauge (delta-based)                                       |
+| `recordTransportRequest({ transport, status })`          | Increment transport request counter                                             |
+| `shutdownMetrics()`                                      | Shut down the metrics provider                                                  |
 
 #### Metric Instruments
 
-| Instrument | Type | Description |
-|------------|------|-------------|
-| `mcp.tool.invocations` | Counter | Tool invocations by tool name and status |
-| `mcp.tool.duration` | Histogram | Tool execution duration in ms |
-| `mcp.server.active_sessions` | UpDownCounter | Active MCP sessions by transport |
-| `mcp.server.errors` | Counter | Errors by type and tool name |
-| `mcp.transport.requests` | Counter | Transport requests by transport and status |
+| Instrument                   | Type          | Description                                |
+| ---------------------------- | ------------- | ------------------------------------------ |
+| `mcp.tool.invocations`       | Counter       | Tool invocations by tool name and status   |
+| `mcp.tool.duration`          | Histogram     | Tool execution duration in ms              |
+| `mcp.server.active_sessions` | UpDownCounter | Active MCP sessions by transport           |
+| `mcp.server.errors`          | Counter       | Errors by type and tool name               |
+| `mcp.transport.requests`     | Counter       | Transport requests by transport and status |
 
 ## Integration with the Server
 

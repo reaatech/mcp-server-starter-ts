@@ -36,6 +36,12 @@ function getOrCreateState(key: string): RateLimitState & { lastAccessedAt: numbe
     lastRefill: Date.now(),
     lastAccessedAt: Date.now(),
   };
+  if (rateLimitStore.size >= 10000) {
+    const oldest = Array.from(rateLimitStore.entries()).sort(
+      (a, b) => a[1].lastAccessedAt - b[1].lastAccessedAt,
+    )[0];
+    if (oldest) rateLimitStore.delete(oldest[0]);
+  }
   rateLimitStore.set(key, state);
   return state;
 }

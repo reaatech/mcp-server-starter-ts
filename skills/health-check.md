@@ -6,9 +6,9 @@ Inspect the MCP server's runtime health, readiness, liveness, uptime, version, a
 
 ## MCP Tools
 
-| Tool | Input Schema | Output | Rate Limit |
-|------|-------------|--------|------------|
-| `health-check` | `{}` | Health payload as JSON text | Standard middleware limit |
+| Tool           | Input Schema | Output                      | Rate Limit                |
+| -------------- | ------------ | --------------------------- | ------------------------- |
+| `health-check` | `{}`         | Health payload as JSON text | Standard middleware limit |
 
 ### Tool Details
 
@@ -21,6 +21,7 @@ Inspect the MCP server's runtime health, readiness, liveness, uptime, version, a
 
 - **User intent:** Confirm the MCP server is ready to handle requests
 - **Tool call:**
+
   ```json
   {
     "method": "tools/call",
@@ -36,10 +37,10 @@ Inspect the MCP server's runtime health, readiness, liveness, uptime, version, a
 
 ### Known Failure Modes
 
-| Error | Cause | Recovery |
-|-------|-------|----------|
-| `TransportError` | MCP transport is unavailable | Reconnect and retry |
-| `ServerError` | Internal server error while collecting health data | Inspect logs with the correlated `request_id` |
+| Error            | Cause                                              | Recovery                                      |
+| ---------------- | -------------------------------------------------- | --------------------------------------------- |
+| `TransportError` | MCP transport is unavailable                       | Reconnect and retry                           |
+| `ServerError`    | Internal server error while collecting health data | Inspect logs with the correlated `request_id` |
 
 ### Recovery Strategies
 

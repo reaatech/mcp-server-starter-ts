@@ -14,15 +14,18 @@ Thank you for your interest in contributing to `mcp-server-starter-ts`!
 
 1. Fork the repository
 2. Clone your fork:
+
    ```bash
    git clone https://github.com/reaatech/mcp-server-starter-ts.git
    cd mcp-server-starter-ts
    ```
 3. Install dependencies:
+
    ```bash
    npm install
    ```
 4. Create a branch:
+
    ```bash
    git checkout -b feature/your-feature-name
    ```
@@ -51,6 +54,7 @@ npm run format
 ### Pre-commit Hooks
 
 The project uses Husky with lint-staged. Pre-commit hooks automatically:
+
 - Lint staged files
 - Run type checking
 - Run all unit tests

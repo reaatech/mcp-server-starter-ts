@@ -36,13 +36,13 @@ export default defineTool({
 inputSchema: z.object({
   userId: z.string().uuid('Must be a valid UUID'),
   startDate: z.string().datetime('ISO 8601 datetime required'),
-})
+});
 
 // ❌ Bad
 inputSchema: z.object({
   id: z.string(),
   date: z.string(),
-})
+});
 ```
 
 ### 2. Always Include Descriptions
@@ -53,7 +53,7 @@ LLMs rely on descriptions to understand when to use your tool:
 inputSchema: z.object({
   query: z.string().describe('Search query for finding documents'),
   limit: z.number().min(1).max(100).describe('Number of results to return'),
-})
+});
 ```
 
 ### 3. Use Appropriate Zod Validators
@@ -64,7 +64,7 @@ inputSchema: z.object({
   age: z.number().int().min(0).max(120),
   tags: z.array(z.string()).max(10).describe('Up to 10 tags'),
   metadata: z.record(z.unknown()).optional(),
-})
+});
 ```
 
 ## Error Handling Patterns
@@ -81,14 +81,16 @@ handler: async (input, context) => {
   } catch (error) {
     logger.error({ err: error, input }, 'Tool execution failed');
     return {
-      content: [{
-        type: 'text',
-        text: `Error: ${error instanceof Error ? error.message : 'Unknown error'}`,
-      }],
+      content: [
+        {
+          type: 'text',
+          text: `Error: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        },
+      ],
       isError: true,
     };
   }
-}
+};
 ```
 
 ### Never Throw Unhandled Errors
@@ -108,7 +110,7 @@ describe('my-tool', () => {
   it('should handle valid input', async () => {
     const result = await myTool.handler(
       { param1: 'test', param2: 42 },
-      { request: { requestId: 'test' } }
+      { request: { requestId: 'test' } },
     );
     expect(result.content[0].text).toContain('Result: test');
   });
@@ -129,6 +131,7 @@ Each tool should do one thing well. Split complex operations into multiple tools
 ### 2. Set Appropriate Timeouts
 
 Tools inherit the server timeout (default 60s). For long-running operations, consider:
+
 - Returning a job ID for async polling
 - Using streaming responses
 - Breaking work into smaller chunks
@@ -163,7 +166,7 @@ handler: async (input, context) => {
     return { content: [textContent('Access denied')], isError: true };
   }
   // ...
-}
+};
 ```
 
 ## Tool Registration
@@ -171,6 +174,7 @@ handler: async (input, context) => {
 Tools are auto-discovered from `src/tools/*.tool.ts` files. No manual registration needed!
 
 Just ensure your file:
+
 1. Is named `*.tool.ts`
 2. Has a default export that uses `defineTool()`
 3. Is in the `src/tools/` directory

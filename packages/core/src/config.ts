@@ -14,6 +14,10 @@ const positiveInt = (
 
 const envSchema = z
   .object({
+    HOST: z.string().min(1).default('127.0.0.1'),
+
+    ALLOWED_HOSTS: z.string().default(''),
+
     PORT: z
       .string()
       .default('8080')
@@ -73,11 +77,13 @@ const envSchema = z
     SANITIZATION_DENY_PATTERNS: z.string().optional(),
   })
   .superRefine((env, ctx) => {
-    if (env.NODE_ENV === 'production' && !env.API_KEY) {
+    const requiresAuth =
+      env.NODE_ENV === 'production' || !['127.0.0.1', 'localhost', '::1'].includes(env.HOST);
+    if (requiresAuth && !env.API_KEY) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['API_KEY'],
-        message: 'API_KEY is required when NODE_ENV=production',
+        message: 'API_KEY is required for production and non-loopback HOST values',
       });
     }
   });

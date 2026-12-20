@@ -64,7 +64,7 @@ interface RequestContext {
   requestId: string;
   sessionId?: string;
   idempotencyKey?: string;
-  apiKey?: string;   // Set to '[REDACTED]' after auth
+  apiKey?: string; // Set to '[REDACTED]' after auth
   ipAddress?: string;
 }
 ```
@@ -75,11 +75,11 @@ This context is consumed by downstream middleware (`rate-limit`, `idempotency`, 
 
 All configuration is read from `@reaatech/mcp-server-core`'s validated environment:
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `API_KEY` | — | Shared secret (required in production) |
-| `AUTH_MODE` | `api-key` | `api-key` or `bearer` |
-| `AUTH_BYPASS_IN_DEV` | `true` | Skip auth in dev when no key configured |
+| Variable             | Default   | Description                                                       |
+| -------------------- | --------- | ----------------------------------------------------------------- |
+| `API_KEY`            | —         | Shared secret (required in production and for non-loopback binds) |
+| `AUTH_MODE`          | `api-key` | `api-key` or `bearer`                                             |
+| `AUTH_BYPASS_IN_DEV` | `true`    | Skip auth in dev when no key configured                           |
 
 ### Production Example
 

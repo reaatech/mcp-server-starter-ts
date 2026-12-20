@@ -10,6 +10,8 @@ import {
 
 const ENV_KEYS = [
   'PORT',
+  'HOST',
+  'ALLOWED_HOSTS',
   'NODE_ENV',
   'CORS_ORIGIN',
   'API_KEY',
@@ -50,6 +52,7 @@ describe('getEnvConfig', () => {
   it('returns default values', () => {
     const config = getEnvConfig();
     expect(config.PORT).toBe(8080);
+    expect(config.HOST).toBe('127.0.0.1');
     expect(config.CORS_ORIGIN).toBe('*');
     expect(config.AUTH_MODE).toBe('api-key');
     expect(config.AUTH_BYPASS_IN_DEV).toBe(true);
@@ -171,6 +174,27 @@ describe('production requires API_KEY', () => {
     delete process.env.API_KEY;
     resetEnvConfigCache();
     expect(() => getEnvConfig()).toThrow('API_KEY is required');
+  });
+});
+
+describe('HOST validation', () => {
+  it('rejects non-loopback development binds without API_KEY', () => {
+    process.env.NODE_ENV = 'development';
+    process.env.HOST = '0.0.0.0';
+    delete process.env.API_KEY;
+    resetEnvConfigCache();
+    expect(() => getEnvConfig()).toThrow('API_KEY is required');
+  });
+
+  it('accepts non-loopback binds with API_KEY and allowed hosts', () => {
+    process.env.NODE_ENV = 'development';
+    process.env.HOST = '0.0.0.0';
+    process.env.API_KEY = 'test-key';
+    process.env.ALLOWED_HOSTS = 'mcp.example.com,localhost';
+    resetEnvConfigCache();
+    const config = getEnvConfig();
+    expect(config.HOST).toBe('0.0.0.0');
+    expect(config.ALLOWED_HOSTS).toBe('mcp.example.com,localhost');
   });
 });
 

@@ -100,11 +100,21 @@ import fastifyStreamableHTTP from '@reaatech/mcp-server-transport/fastify';
 const app = Fastify();
 
 // Gateway preHandlers, in order: auth → rate-limit → allowlist → audit → cache
-await app.register(fastifyAuth, { /* ... */ });
-await app.register(fastifyRateLimit, { /* ... */ });
-await app.register(fastifyAllowlist, { /* ... */ });
-await app.register(fastifyAudit, { /* ... */ });
-await app.register(fastifyCache, { /* ... */ });
+await app.register(fastifyAuth, {
+  /* ... */
+});
+await app.register(fastifyRateLimit, {
+  /* ... */
+});
+await app.register(fastifyAllowlist, {
+  /* ... */
+});
+await app.register(fastifyAudit, {
+  /* ... */
+});
+await app.register(fastifyCache, {
+  /* ... */
+});
 
 // …then the transport, which handles the request.
 await app.register(fastifyStreamableHTTP, { serverFactory });
@@ -124,9 +134,9 @@ mountStreamableHTTP(app, () => createMcpServer(tools));
 
 #### Endpoints
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/mcp` | Send an MCP request, receive a JSON-RPC response |
+| Method   | Path   | Description                                         |
+| -------- | ------ | --------------------------------------------------- |
+| `POST`   | `/mcp` | Send an MCP request, receive a JSON-RPC response    |
 | `DELETE` | `/mcp` | Terminate an MCP session by `Mcp-Session-Id` header |
 
 #### Session Behavior
@@ -146,7 +156,7 @@ import fastifyStreamableHTTP from '@reaatech/mcp-server-transport/fastify';
 
 await app.register(fastifyStreamableHTTP, {
   serverFactory: () => createMcpServer(tools),
-  path: '/mcp',           // optional, defaults to '/mcp'
+  path: '/mcp', // optional, defaults to '/mcp'
   bodyLimit: 10 * 1024 * 1024, // optional, defaults to 10 MB
 });
 ```
@@ -162,11 +172,11 @@ await mountStreamableHTTPFastify(app, () => createMcpServer(tools), { path: '/mc
 
 #### Options
 
-| Option | Default | Description |
-|--------|---------|-------------|
-| `serverFactory` | _(required)_ | `() => McpServer` invoked once per new session |
-| `path` | `/mcp` | Path to mount `POST`/`DELETE` on |
-| `bodyLimit` | `10485760` (10 MB) | Max request body size for `POST {path}` |
+| Option          | Default            | Description                                    |
+| --------------- | ------------------ | ---------------------------------------------- |
+| `serverFactory` | _(required)_       | `() => McpServer` invoked once per new session |
+| `path`          | `/mcp`             | Path to mount `POST`/`DELETE` on               |
+| `bodyLimit`     | `10485760` (10 MB) | Max request body size for `POST {path}`        |
 
 The endpoints, headers (`Mcp-Session-Id`), and session behavior are identical to
 the Express adapter — both share the same session store, so `clearAllSessions()`
@@ -182,9 +192,9 @@ import { fastifySSE } from '@reaatech/mcp-server-transport/fastify';
 
 await app.register(fastifySSE, {
   serverFactory: () => createMcpServer(tools),
-  ssePath: '/mcp/sse',          // optional, defaults to '/mcp/sse'
+  ssePath: '/mcp/sse', // optional, defaults to '/mcp/sse'
   messagesPath: '/mcp/messages', // optional, defaults to '/mcp/messages'
-  bodyLimit: 10 * 1024 * 1024,   // optional, defaults to 10 MB
+  bodyLimit: 10 * 1024 * 1024, // optional, defaults to 10 MB
 });
 ```
 
@@ -194,12 +204,12 @@ transport; the SSE session store is shared with the Express adapter.
 
 #### Options
 
-| Option | Default | Description |
-|--------|---------|-------------|
-| `serverFactory` | _(required)_ | `() => McpServer` invoked once per new SSE session |
-| `ssePath` | `/mcp/sse` | Path that establishes the SSE stream |
-| `messagesPath` | `/mcp/messages` | Path clients post messages back to |
-| `bodyLimit` | `10485760` (10 MB) | Max request body size for `POST {messagesPath}` |
+| Option          | Default            | Description                                        |
+| --------------- | ------------------ | -------------------------------------------------- |
+| `serverFactory` | _(required)_       | `() => McpServer` invoked once per new SSE session |
+| `ssePath`       | `/mcp/sse`         | Path that establishes the SSE stream               |
+| `messagesPath`  | `/mcp/messages`    | Path clients post messages back to                 |
+| `bodyLimit`     | `10485760` (10 MB) | Max request body size for `POST {messagesPath}`    |
 
 ### `mountSSE(app, serverFactory)`
 
@@ -213,10 +223,10 @@ mountSSE(app, () => createMcpServer(tools));
 
 #### Endpoints
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/mcp/sse` | Establish an SSE stream. Returns `text/event-stream`. |
-| `POST` | `/mcp/messages?sessionId=<id>` | Send an MCP request to an existing SSE session |
+| Method | Path                           | Description                                           |
+| ------ | ------------------------------ | ----------------------------------------------------- |
+| `GET`  | `/mcp/sse`                     | Establish an SSE stream. Returns `text/event-stream`. |
+| `POST` | `/mcp/messages?sessionId=<id>` | Send an MCP request to an existing SSE session        |
 
 #### SSE Headers
 
@@ -232,7 +242,7 @@ Clear all active sessions. Primarily for testing.
 ```typescript
 import { clearAllSessions, clearAllSSESessions } from '@reaatech/mcp-server-transport';
 
-clearAllSessions();    // Clear StreamableHTTP sessions
+clearAllSessions(); // Clear StreamableHTTP sessions
 clearAllSSESessions(); // Clear SSE sessions
 ```
 
@@ -251,10 +261,10 @@ updateTransportSessionCount('sse', 7);
 
 Uses environment variables from `@reaatech/mcp-server-core`:
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `SESSION_TIMEOUT_MS` | `1800000` (30 min) | Session expiry in milliseconds |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | — | OpenTelemetry endpoint for transport metrics |
+| Variable                      | Default            | Description                                  |
+| ----------------------------- | ------------------ | -------------------------------------------- |
+| `SESSION_TIMEOUT_MS`          | `1800000` (30 min) | Session expiry in milliseconds               |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | —                  | OpenTelemetry endpoint for transport metrics |
 
 ## Integration with the Server
 

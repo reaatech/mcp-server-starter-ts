@@ -43,7 +43,7 @@ inputSchema: z.object({
   userId: z.string().uuid('Must be a valid UUID'),
   email: z.string().email('Invalid email format'),
   age: z.number().int().min(0).max(120),
-})
+});
 ```
 
 Invalid inputs are rejected with a 400 error before reaching tool handlers.
@@ -92,6 +92,7 @@ When rate limited, clients receive:
 ```
 
 With headers:
+
 - `X-RateLimit-Limit: 60`
 - `X-RateLimit-Remaining: 0`
 - `Retry-After: 45`
@@ -127,6 +128,7 @@ The logger automatically redacts common PII patterns:
 ### No Sensitive Data in Errors
 
 Error responses never include:
+
 - Stack traces
 - Internal error messages
 - Database details
@@ -179,6 +181,7 @@ aws secretsmanager create-secret --name mcp/api-key --secret-string "your-api-ke
 ### What's Logged
 
 Every request logs:
+
 - Timestamp
 - Request ID
 - Client IP (hashed)
@@ -196,6 +199,7 @@ Every request logs:
 ### Log Access
 
 Restrict log access to authorized personnel only. In cloud environments:
+
 - GCP: Use Cloud Logging IAM roles
 - AWS: Use CloudWatch Logs resource policies
 

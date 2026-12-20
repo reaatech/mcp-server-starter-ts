@@ -85,14 +85,14 @@ See the [`examples/01-basic-server/`](./examples/01-basic-server/) for the compl
 
 ## Packages
 
-| Package | Description |
-| ------- | ----------- |
-| [`@reaatech/mcp-server-core`](./packages/core) | Core types, Zod schemas, configuration, and version utilities |
-| [`@reaatech/mcp-server-auth`](./packages/auth) | Pluggable authentication middleware |
-| [`@reaatech/mcp-server-observability`](./packages/observability) | Structured logging, OpenTelemetry tracing, and metrics |
-| [`@reaatech/mcp-server-transport`](./packages/transport) | Framework-agnostic MCP transports (Streamable HTTP, SSE) with Express & Fastify adapters |
-| [`@reaatech/mcp-server-tools`](./packages/tools) | Tool registry, discovery, and built-in tools |
-| [`@reaatech/mcp-server-engine`](./packages/engine) | MCP server framework (Express, middleware pipeline) |
+| Package                                                          | Description                                                                              |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [`@reaatech/mcp-server-core`](./packages/core)                   | Core types, Zod schemas, configuration, and version utilities                            |
+| [`@reaatech/mcp-server-auth`](./packages/auth)                   | Pluggable authentication middleware                                                      |
+| [`@reaatech/mcp-server-observability`](./packages/observability) | Structured logging, OpenTelemetry tracing, and metrics                                   |
+| [`@reaatech/mcp-server-transport`](./packages/transport)         | Framework-agnostic MCP transports (Streamable HTTP, SSE) with Express & Fastify adapters |
+| [`@reaatech/mcp-server-tools`](./packages/tools)                 | Tool registry, discovery, and built-in tools                                             |
+| [`@reaatech/mcp-server-engine`](./packages/engine)               | MCP server framework (Express, middleware pipeline)                                      |
 
 ## Tool Authoring
 
@@ -128,22 +128,24 @@ docker run -p 8080:8080 -e API_KEY=your-key my-mcp-server
 
 ### Environment Variables
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `PORT` | No | `8080` | Server port |
-| `NODE_ENV` | No | `development` | Environment |
-| `API_KEY` | Yes (prod) | — | Auth key |
-| `CORS_ORIGIN` | No | `*` | CORS allowed origins |
-| `AUTH_MODE` | No | `api-key` | `api-key` or `bearer` |
-| `AUTH_BYPASS_IN_DEV` | No | `true` | Skip auth in dev when no key |
-| `RATE_LIMIT_RPM` | No | `60` | Requests per minute per client |
-| `IDEMPOTENCY_TTL_MS` | No | `300000` | Idempotency cache TTL (5 min) |
-| `SESSION_TIMEOUT_MS` | No | `1800000` | MCP session expiry (30 min) |
-| `LOG_LEVEL` | No | `info` | Pino log level |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | No | — | OpenTelemetry collector URL |
-| `OTEL_SERVICE_NAME` | No | `mcp-server` | Service name in traces |
-| `OTEL_RESOURCE_ATTRIBUTES` | No | — | Additional attributes (`key=value,...`) |
-| `SANITIZATION_DENY_PATTERNS` | No | — | Extra sanitization patterns |
+| Variable                      | Required   | Default       | Description                              |
+| ----------------------------- | ---------- | ------------- | ---------------------------------------- |
+| `PORT`                        | No         | `8080`        | Server port                              |
+| `HOST`                        | No         | `127.0.0.1`   | Bind host; non-loopback requires API_KEY |
+| `ALLOWED_HOSTS`               | No         | —             | Additional Host/Origin hostnames         |
+| `NODE_ENV`                    | No         | `development` | Environment                              |
+| `API_KEY`                     | Yes (prod) | —             | Auth key                                 |
+| `CORS_ORIGIN`                 | No         | `*`           | CORS allowed origins                     |
+| `AUTH_MODE`                   | No         | `api-key`     | `api-key` or `bearer`                    |
+| `AUTH_BYPASS_IN_DEV`          | No         | `true`        | Skip auth in dev when no key             |
+| `RATE_LIMIT_RPM`              | No         | `60`          | Requests per minute per client           |
+| `IDEMPOTENCY_TTL_MS`          | No         | `300000`      | Idempotency cache TTL (5 min)            |
+| `SESSION_TIMEOUT_MS`          | No         | `1800000`     | MCP session expiry (30 min)              |
+| `LOG_LEVEL`                   | No         | `info`        | Pino log level                           |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | No         | —             | OpenTelemetry collector URL              |
+| `OTEL_SERVICE_NAME`           | No         | `mcp-server`  | Service name in traces                   |
+| `OTEL_RESOURCE_ATTRIBUTES`    | No         | —             | Additional attributes (`key=value,...`)  |
+| `SANITIZATION_DENY_PATTERNS`  | No         | —             | Extra sanitization patterns              |
 
 ## Documentation
 

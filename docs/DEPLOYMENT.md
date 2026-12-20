@@ -32,6 +32,7 @@ docker compose up
 ```
 
 This starts:
+
 - MCP Server on `http://localhost:8080`
 - Jaeger UI on `http://localhost:16686`
 - Prometheus on `http://localhost:9090`
@@ -148,26 +149,26 @@ docker push ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/mcp-server:latest
 
 ## Environment Variables Reference
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `PORT` | No | `8080` | Server port |
-| `NODE_ENV` | No | `development` | Environment (`development`, `production`, `test`) |
-| `API_KEY` | Yes (prod) | — | API key for authentication |
-| `AUTH_MODE` | No | `api-key` | Auth mode (`api-key` or `bearer`) |
-| `RATE_LIMIT_RPM` | No | `60` | Requests per minute per client |
-| `IDEMPOTENCY_TTL_MS` | No | `300000` | Idempotency cache TTL (5 min) |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | No | — | OTLP collector endpoint |
-| `OTEL_SERVICE_NAME` | No | `mcp-server` | Service name for tracing |
-| `OTEL_RESOURCE_ATTRIBUTES` | No | — | Resource attributes (e.g. `service.version=1.0.0`) |
-| `LOG_LEVEL` | No | `info` | Log level (`debug`, `info`, `warn`, `error`) |
+| Variable                      | Required   | Default       | Description                                        |
+| ----------------------------- | ---------- | ------------- | -------------------------------------------------- |
+| `PORT`                        | No         | `8080`        | Server port                                        |
+| `NODE_ENV`                    | No         | `development` | Environment (`development`, `production`, `test`)  |
+| `API_KEY`                     | Yes (prod) | —             | API key for authentication                         |
+| `AUTH_MODE`                   | No         | `api-key`     | Auth mode (`api-key` or `bearer`)                  |
+| `RATE_LIMIT_RPM`              | No         | `60`          | Requests per minute per client                     |
+| `IDEMPOTENCY_TTL_MS`          | No         | `300000`      | Idempotency cache TTL (5 min)                      |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | No         | —             | OTLP collector endpoint                            |
+| `OTEL_SERVICE_NAME`           | No         | `mcp-server`  | Service name for tracing                           |
+| `OTEL_RESOURCE_ATTRIBUTES`    | No         | —             | Resource attributes (e.g. `service.version=1.0.0`) |
+| `LOG_LEVEL`                   | No         | `info`        | Log level (`debug`, `info`, `warn`, `error`)       |
 
 ## Health Check Endpoints
 
-| Endpoint | Purpose |
-|----------|---------|
-| `GET /health` | Overall health (ready + alive) |
-| `GET /ready` | Readiness probe (dependencies available) |
-| `GET /live` | Liveness probe (process is running) |
+| Endpoint      | Purpose                                  |
+| ------------- | ---------------------------------------- |
+| `GET /health` | Overall health (ready + alive)           |
+| `GET /ready`  | Readiness probe (dependencies available) |
+| `GET /live`   | Liveness probe (process is running)      |
 
 ## Monitoring
 
@@ -184,6 +185,7 @@ docker push ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/mcp-server:latest
 ### Custom Metrics
 
 The server exposes these OTel metrics:
+
 - `mcp.tool.invocations` — Counter by tool name and status
 - `mcp.tool.duration` — Histogram (P50/P90/P99)
 - `mcp.server.active_sessions` — Gauge
