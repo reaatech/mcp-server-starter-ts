@@ -64,16 +64,6 @@ function refillTokens(state: RateLimitState): void {
 }
 
 function getClientKey(req: Request): string {
-  const apiKey = req.headers['x-api-key'] as string | undefined;
-  if (apiKey) {
-    return hashClientKey(`key:${apiKey}`);
-  }
-
-  const authHeader = req.headers.authorization as string | undefined;
-  if (authHeader) {
-    return hashClientKey(`auth:${authHeader}`);
-  }
-
   return hashClientKey(`ip:${req.ip ?? req.socket.remoteAddress ?? 'unknown'}`);
 }
 

@@ -112,24 +112,24 @@ import {
 
 #### `EnvConfig` Fields
 
-| Field                         | Type                                      | Default         | Description                    |
-| ----------------------------- | ----------------------------------------- | --------------- | ------------------------------ |
-| `PORT`                        | `number`                                  | `8080`          | Server port                    |
-| `HOST`                        | `string`                                  | `'127.0.0.1'`   | Bind host                      |
-| `ALLOWED_HOSTS`               | `string`                                  | `''`            | Extra Host/Origin hostnames    |
-| `NODE_ENV`                    | `'development' \| 'production' \| 'test'` | `'development'` | Environment                    |
-| `CORS_ORIGIN`                 | `string`                                  | `'*'`           | CORS allowed origins           |
-| `API_KEY`                     | `string \| undefined`                     | —               | Shared secret for auth         |
-| `AUTH_MODE`                   | `'api-key' \| 'bearer'`                   | `'api-key'`     | Authentication mode            |
-| `AUTH_BYPASS_IN_DEV`          | `boolean`                                 | `true`          | Bypass auth in dev when no key |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | `string \| undefined`                     | —               | OTLP collector URL             |
-| `OTEL_SERVICE_NAME`           | `string`                                  | `'mcp-server'`  | Service name for OTel          |
-| `OTEL_RESOURCE_ATTRIBUTES`    | `string \| undefined`                     | —               | Additional OTel attributes     |
-| `IDEMPOTENCY_TTL_MS`          | `number`                                  | `300000`        | Idempotency cache TTL          |
-| `RATE_LIMIT_RPM`              | `number`                                  | `60`            | Rate limit per minute          |
-| `LOG_LEVEL`                   | `'debug' \| 'info' \| 'warn' \| 'error'`  | `'info'`        | Log level                      |
-| `SESSION_TIMEOUT_MS`          | `number`                                  | `1800000`       | Session expiry ms              |
-| `SANITIZATION_DENY_PATTERNS`  | `string \| undefined`                     | —               | Extra deny patterns            |
+| Field                         | Type                                      | Default         | Description                      |
+| ----------------------------- | ----------------------------------------- | --------------- | -------------------------------- |
+| `PORT`                        | `number`                                  | `8080`          | Server port                      |
+| `HOST`                        | `string`                                  | `'127.0.0.1'`   | Bind host                        |
+| `ALLOWED_HOSTS`               | `string`                                  | `''`            | Extra Host/Origin hostnames      |
+| `NODE_ENV`                    | `'development' \| 'production' \| 'test'` | `'development'` | Environment                      |
+| `CORS_ORIGIN`                 | `string`                                  | `''`            | Additional explicit CORS origins |
+| `API_KEY`                     | `string \| undefined`                     | —               | Shared secret for auth           |
+| `AUTH_MODE`                   | `'api-key' \| 'bearer'`                   | `'api-key'`     | Authentication mode              |
+| `AUTH_BYPASS_IN_DEV`          | `boolean`                                 | `true`          | Bypass auth in dev when no key   |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | `string \| undefined`                     | —               | OTLP collector URL               |
+| `OTEL_SERVICE_NAME`           | `string`                                  | `'mcp-server'`  | Service name for OTel            |
+| `OTEL_RESOURCE_ATTRIBUTES`    | `string \| undefined`                     | —               | Additional OTel attributes       |
+| `IDEMPOTENCY_TTL_MS`          | `number`                                  | `300000`        | Idempotency cache TTL            |
+| `RATE_LIMIT_RPM`              | `number`                                  | `60`            | Rate limit per minute            |
+| `LOG_LEVEL`                   | `'debug' \| 'info' \| 'warn' \| 'error'`  | `'info'`        | Log level                        |
+| `SESSION_TIMEOUT_MS`          | `number`                                  | `1800000`       | Session expiry ms                |
+| `SANITIZATION_DENY_PATTERNS`  | `string \| undefined`                     | —               | Extra deny patterns              |
 
 ### Version Constants
 

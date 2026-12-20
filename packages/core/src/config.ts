@@ -37,7 +37,7 @@ const envSchema = z
         },
       ),
 
-    CORS_ORIGIN: z.string().default('*'),
+    CORS_ORIGIN: z.string().default(''),
 
     API_KEY: z.string().optional(),
 

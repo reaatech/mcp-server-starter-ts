@@ -135,7 +135,7 @@ docker run -p 8080:8080 -e API_KEY=your-key my-mcp-server
 | `ALLOWED_HOSTS`               | No         | —             | Additional Host/Origin hostnames         |
 | `NODE_ENV`                    | No         | `development` | Environment                              |
 | `API_KEY`                     | Yes (prod) | —             | Auth key                                 |
-| `CORS_ORIGIN`                 | No         | `*`           | CORS allowed origins                     |
+| `CORS_ORIGIN`                 | No         | —             | Additional explicit CORS origins         |
 | `AUTH_MODE`                   | No         | `api-key`     | `api-key` or `bearer`                    |
 | `AUTH_BYPASS_IN_DEV`          | No         | `true`        | Skip auth in dev when no key             |
 | `RATE_LIMIT_RPM`              | No         | `60`          | Requests per minute per client           |

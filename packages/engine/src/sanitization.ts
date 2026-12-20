@@ -2,11 +2,62 @@ import { envConfig } from '@reaatech/mcp-server-core';
 import { logMiddlewareEvent } from '@reaatech/mcp-server-observability';
 import type { NextFunction, Request, Response } from 'express';
 
+const DANGEROUS_ELEMENTS = [
+  { tag: 'script', description: 'script tags' },
+  { tag: 'iframe', description: 'iframe tags' },
+  { tag: 'object', description: 'object/embed/applet tags' },
+  { tag: 'embed', description: 'object/embed/applet tags' },
+  { tag: 'applet', description: 'object/embed/applet tags' },
+] as const;
+
+function stripElement(input: string, tag: string): { text: string; removed: boolean } {
+  const lower = input.toLowerCase();
+  const openToken = `<${tag}`;
+  const closeToken = `</${tag}`;
+  let text = '';
+  let cursor = 0;
+  let removed = false;
+
+  while (cursor < input.length) {
+    const open = lower.indexOf(openToken, cursor);
+    if (open < 0) {
+      text += input.slice(cursor);
+      break;
+    }
+    const boundary = input[open + openToken.length] ?? '';
+    if (boundary && !'>/ \t\r\n'.includes(boundary)) {
+      text += input.slice(cursor, open + openToken.length);
+      cursor = open + openToken.length;
+      continue;
+    }
+
+    text += input.slice(cursor, open);
+    const openEnd = lower.indexOf('>', open + openToken.length);
+    if (openEnd < 0) {
+      removed = true;
+      cursor = input.length;
+      break;
+    }
+    const close = lower.indexOf(closeToken, openEnd + 1);
+    if (close < 0) {
+      removed = true;
+      cursor = input.length;
+      break;
+    }
+    const closeEnd = lower.indexOf('>', close + closeToken.length);
+    if (closeEnd < 0) {
+      removed = true;
+      cursor = input.length;
+      break;
+    }
+    removed = true;
+    cursor = closeEnd + 1;
+  }
+
+  return { text, removed };
+}
+
 const INJECTION_PATTERNS: { pattern: RegExp; description: string }[] = [
-  {
-    pattern: /<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi,
-    description: 'script tags',
-  },
   {
     pattern: /javascript\s*:/gi,
     description: 'javascript: protocol',
@@ -18,14 +69,6 @@ const INJECTION_PATTERNS: { pattern: RegExp; description: string }[] = [
   {
     pattern: /on\w+\s*=\s*[^\s"'][^\s]*/gi,
     description: 'inline event handlers (unquoted)',
-  },
-  {
-    pattern: /<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi,
-    description: 'iframe tags',
-  },
-  {
-    pattern: /<(object|embed|applet)\b[^<]*<\/\1>/gi,
-    description: 'object/embed/applet tags',
   },
   {
     pattern: /data\s*:\s*(text\/html|application\/xhtml\+xml)/gi,
@@ -66,6 +109,14 @@ export function sanitizeString(
 ): { sanitized: string; stripped: string[] } {
   const stripped: string[] = [];
   let sanitized = input;
+
+  for (const { tag, description } of DANGEROUS_ELEMENTS) {
+    const result = stripElement(sanitized, tag);
+    if (result.removed) {
+      sanitized = result.text;
+      if (!stripped.includes(description)) stripped.push(description);
+    }
+  }
 
   for (const { pattern, description } of patterns) {
     const matches = sanitized.match(pattern);
