@@ -1,5 +1,16 @@
 # @reaatech/mcp-server-observability
 
+## 2.0.0
+
+### Major Changes
+
+- [#116](https://github.com/reaatech/mcp-server-starter-ts/pull/116) [`9b74b7b`](https://github.com/reaatech/mcp-server-starter-ts/commit/9b74b7b62cba5520883c899ae5a667858668e567) Thanks [@reaatech](https://github.com/reaatech)! - Modernize the starter toolchain and OIDC release workflow. Bind to loopback by default, require API_KEY for production and non-loopback binds, validate Host and Origin headers, throttle before authentication, and bound rate-limit state.
+
+### Patch Changes
+
+- Updated dependencies [[`9b74b7b`](https://github.com/reaatech/mcp-server-starter-ts/commit/9b74b7b62cba5520883c899ae5a667858668e567)]:
+  - @reaatech/mcp-server-core@2.0.0
+
 ## 1.2.0
 
 ### Minor Changes
