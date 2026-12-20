@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/mcp-server-auth",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Pluggable authentication middleware for MCP servers",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",

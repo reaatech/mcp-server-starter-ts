@@ -1,5 +1,14 @@
 # @reaatech/mcp-server-transport
 
+## 2.0.1
+
+### Patch Changes
+
+- [#118](https://github.com/reaatech/mcp-server-starter-ts/pull/118) [`355f19e`](https://github.com/reaatech/mcp-server-starter-ts/commit/355f19e259652b72615ace6f9a85b85317af701b) Thanks [@reaatech](https://github.com/reaatech)! - Resolve CodeQL follow-up findings with linear dangerous-element sanitization, IP-based pre-auth rate and idempotency keys, default CSP, and explicit origin allowlists.
+- Updated dependencies [[`355f19e`](https://github.com/reaatech/mcp-server-starter-ts/commit/355f19e259652b72615ace6f9a85b85317af701b)]:
+  - @reaatech/mcp-server-core@2.0.1
+  - @reaatech/mcp-server-observability@2.0.1
+
 ## 2.0.0
 
 ### Major Changes
